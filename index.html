@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehmet Arif Erarslan - Software Engineering Student</title>
+    <meta name="description" content="Personal website of Mehmet Arif Erarslan, a 3rd-year Software Engineering student specializing in Flutter and Java development.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="#home" aria-label="Go to home section">MAE</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="resume.html" class="nav-link">Resume</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero/About Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="profile-image">
+                        <img src="assets/img/profil.jpeg" alt="Mehmet Arif Erarslan" width="200" height="200">
+                    </div>
+                    <div class="hero-text">
+                        <h1>Mehmet Arif Erarslan</h1>
+                        <p class="title">Software Engineering Student • Flutter & Java</p>
+                        <p class="location">📍 Istanbul, Türkiye</p>
+                        <p class="summary">
+                            3rd-year Software Engineering student focusing on clean architecture, 
+                            Flutter apps, and Java/Spring Boot backends. Interested in GitHub analytics, 
+                            testing, and developer productivity tools.
+                        </p>
+                        <div class="social-links">
+                            <a href="https://github.com/arifferarslan" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                                <span class="social-icon">📱</span> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/arif-erarslan-772a63224/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                                <span class="social-icon">💼</span> LinkedIn
+                            </a>
+                            <a href="mailto:arifff12314@gmail.com" aria-label="Send email">
+                                <span class="social-icon">✉️</span> Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <h2>Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Mobile Development</h3>
+                        <div class="skill-badges">
+                            <span class="skill-badge">Flutter</span>
+                            <span class="skill-badge">Dart</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend Development</h3>
+                        <div class="skill-badges">
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">Spring Boot</span>
+                            <span class="skill-badge">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Frontend Development</h3>
+                        <div class="skill-badges">
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">HTML</span>
+                            <span class="skill-badge">CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Tools & Practices</h3>
+                        <div class="skill-badges">
+                            <span class="skill-badge">Git/GitHub</span>
+                            <span class="skill-badge">Docker</span>
+                            <span class="skill-badge">Testing</span>
+                            <span class="skill-badge">JUnit</span>
+                            <span class="skill-badge">Selenium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's Connect</h3>
+                        <p>I'm always interested in new opportunities and collaborations. Feel free to reach out!</p>
+                        <div class="contact-details">
+                            <p><strong>Location:</strong> Istanbul, Türkiye</p>
+                            <p><strong>Email:</strong> arifff12314@gmail.com</p>
+                            <p><strong>Available for:</strong> Internships, Projects, Collaborations</p>
+                        </div>
+                    </div>
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required aria-describedby="name-error">
+                            <div id="name-error" class="error-message" aria-live="polite"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required aria-describedby="email-error">
+                            <div id="email-error" class="error-message" aria-live="polite"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+                            <div id="subject-error" class="error-message" aria-live="polite"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+                            <div id="message-error" class="error-message" aria-live="polite"></div>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Success Message Banner -->
+                <div id="successBanner" class="success-banner" role="alert" aria-live="polite" hidden>
+                    <span>Message sent successfully! I'll get back to you soon.</span>
+                    <button onclick="hideSuccessBanner()" aria-label="Close success message">×</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mehmet Arif Erarslan. Built with HTML, CSS, and JavaScript.</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="resume.html">Resume</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

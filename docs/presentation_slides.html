@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal CV & About Me Website - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #3498db;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        li {
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .keyboard-tips {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+
+        .agenda-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .time {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .checkmark {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">← Prev</button>
+        <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <div class="keyboard-tips">
+        Use ← → arrow keys or click buttons to navigate
+    </div>
+
+    <div class="slides-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Personal CV & About Me Website</h1>
+            <h2>Frontend-Only Portfolio Project</h2>
+            <p style="font-size: 1.5rem; margin: 2rem 0; color: #7f8c8d;">
+                <strong>Mehmet Arif Erarslan</strong><br>
+                Software Engineering Student • Flutter & Java
+            </p>
+            <div class="slide-number">Slide 1/18</div>
+        </div>
+
+        <!-- Slide 2: Agenda -->
+        <div class="slide">
+            <h2>Agenda</h2>
+            <div class="agenda-item">
+                <span>Project Overview</span>
+                <span class="time">2 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Technical Architecture</span>
+                <span class="time">3 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Homepage User Flow</span>
+                <span class="time">4 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Resume Page & Table Features</span>
+                <span class="time">5 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Code Implementation Highlights</span>
+                <span class="time">4 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Live Demo Walkthrough</span>
+                <span class="time">6 min</span>
+            </div>
+            <div class="agenda-item">
+                <span>Q&A & Conclusion</span>
+                <span class="time">3 min</span>
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.2rem; color: #e74c3c;">
+                <strong>Total: 25 minutes</strong>
+            </p>
+            <div class="slide-number">Slide 2/18</div>
+        </div>
+
+        <!-- Slide 3: Project Overview -->
+        <div class="slide">
+            <h2>Project Overview</h2>
+            <ul>
+                <li><span class="highlight">Complete frontend-only</span> personal website</li>
+                <li><span class="highlight">Two main pages</span>: About Me + Contact, Printable CV</li>
+                <li><span class="highlight">Interactive features</span>: Form validation, table sorting, theme switching</li>
+                <li><span class="highlight">No backend required</span> - runs entirely in browser</li>
+                <li><span class="highlight">Professional portfolio quality</span> with modern web standards</li>
+            </ul>
+            <div class="slide-number">Slide 3/18</div>
+        </div>
+
+        <!-- Slide 4: Technical Stack -->
+        <div class="slide">
+            <h2>Technical Stack & Constraints</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>HTML5</h3>
+                    <p>Semantic structure, accessibility features</p>
+                </div>
+                <div class="feature-card">
+                    <h3>CSS3</h3>
+                    <p>Variables, Grid/Flexbox, responsive design</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Vanilla JavaScript</h3>
+                    <p>ES6+, no frameworks or build tools</p>
+                </div>
+                <div class="feature-card">
+                    <h3>localStorage</h3>
+                    <p>Data persistence for theme and messages</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Print Styles</h3>
+                    <p>Optimized CV layout for A4 paper</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 4/18</div>
+        </div>
+
+        <!-- Slide 5: File Structure -->
+        <div class="slide">
+            <h2>File Structure</h2>
+            <div class="code-block">
+final_exam_web/
+├── index.html          # Main page (About + Contact)
+├── resume.html         # CV page with printable layout
+├── assets/css/styles.css
+├── js/script.js
+└── docs/ (documentation)
+            </div>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">
+                <strong>Clean, modular organization</strong> with separation of concerns
+            </p>
+            <div class="slide-number">Slide 5/18</div>
+        </div>
+
+        <!-- Slide 6: Homepage Hero -->
+        <div class="slide">
+            <h2>Homepage: Hero Section</h2>
+            <ul>
+                <li><span class="highlight">Profile image</span> with responsive design</li>
+                <li><span class="highlight">Personal information</span>: Name, title, location</li>
+                <li><span class="highlight">Professional summary</span> (3rd-year Software Engineering student)</li>
+                <li><span class="highlight">Social links</span>: GitHub, LinkedIn, Email</li>
+                <li><span class="highlight">Theme toggle</span> in navigation (light/dark mode)</li>
+            </ul>
+            <div class="slide-number">Slide 6/18</div>
+        </div>
+
+        <!-- Slide 7: Skills Section -->
+        <div class="slide">
+            <h2>Homepage: Skills Section</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Mobile Development</h3>
+                    <p>Flutter, Dart</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Backend Development</h3>
+                    <p>Java, Spring Boot, PostgreSQL</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Frontend Development</h3>
+                    <p>JavaScript, HTML, CSS</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Tools & Practices</h3>
+                    <p>Git/GitHub, Docker, Testing</p>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 1.1rem;">
+                <strong>Categorized skills</strong> in responsive grid layout
+            </p>
+            <div class="slide-number">Slide 7/18</div>
+        </div>
+
+        <!-- Slide 8: Contact Form -->
+        <div class="slide">
+            <h2>Homepage: Contact Form</h2>
+            <ul>
+                <li><span class="highlight">Form validation</span>: Real-time + submit validation</li>
+                <li><span class="highlight">Required fields</span>: Name, Email, Subject, Message</li>
+                <li><span class="highlight">Error display</span>: Field-level error messages</li>
+                <li><span class="highlight">Success feedback</span>: Green banner after submission</li>
+                <li><span class="highlight">localStorage integration</span>: Keeps last 3 messages</li>
+            </ul>
+            <div class="slide-number">Slide 8/18</div>
+        </div>
+
+        <!-- Slide 9: Navigation & Theme -->
+        <div class="slide">
+            <h2>Navigation & Theme System</h2>
+            <ul>
+                <li><span class="highlight">Sticky navbar</span> with smooth scrolling</li>
+                <li><span class="highlight">Internal anchors</span>: Home, Skills, Contact sections</li>
+                <li><span class="highlight">Cross-page navigation</span>: Home ↔ Resume</li>
+                <li><span class="highlight">Theme persistence</span>: localStorage saves preference</li>
+                <li><span class="highlight">Accessible</span>: ARIA labels, keyboard navigation</li>
+            </ul>
+            <div class="slide-number">Slide 9/18</div>
+        </div>
+
+        <!-- Slide 10: Resume Header -->
+        <div class="slide">
+            <h2>Resume Page: Header & Print</h2>
+            <ul>
+                <li><span class="highlight">Professional header</span> with contact information</li>
+                <li><span class="highlight">Print button</span>: window.print() functionality</li>
+                <li><span class="highlight">Theme toggle</span>: Consistent across pages</li>
+                <li><span class="highlight">Print styles</span>: Hide navigation, optimize layout</li>
+                <li><span class="highlight">A4 paper optimization</span>: Proper margins and fonts</li>
+            </ul>
+            <div class="slide-number">Slide 10/18</div>
+        </div>
+
+        <!-- Slide 11: Resume Content -->
+        <div class="slide">
+            <h2>Resume Page: Content Sections</h2>
+            <ul>
+                <li><span class="highlight">Professional summary</span> with detailed description</li>
+                <li><span class="highlight">Education timeline</span>: Nişantaşı University (2022-Present)</li>
+                <li><span class="highlight">Experience section</span>: Oobeya internship details</li>
+                <li><span class="highlight">Skills summary</span>: Organized by category</li>
+                <li><span class="highlight">Clean, professional layout</span> suitable for printing</li>
+            </ul>
+            <div class="slide-number">Slide 11/18</div>
+        </div>
+
+        <!-- Slide 12: Projects Table -->
+        <div class="slide">
+            <h2>Projects Table: Interactive Features</h2>
+            <ul>
+                <li><span class="highlight">Sortable columns</span>: Click headers to sort (Project, Tech Stack, Role, Year)</li>
+                <li><span class="highlight">Live search</span>: Filter by project name, tech stack, or role</li>
+                <li><span class="highlight">Category filter</span>: Dropdown for Backend Dev, Mobile Dev</li>
+                <li><span class="highlight">Responsive design</span>: Horizontal scroll on small screens</li>
+                <li><span class="highlight">Project links</span>: External links open in new tabs</li>
+            </ul>
+            <div class="slide-number">Slide 12/18</div>
+        </div>
+
+        <!-- Slide 13: JavaScript Implementation -->
+        <div class="slide">
+            <h2>Code Implementation: JavaScript</h2>
+            <ul>
+                <li><span class="highlight">Modular functions</span>: Form handling, table operations, theme management</li>
+                <li><span class="highlight">Event handling</span>: Submit, click, input, change events</li>
+                <li><span class="highlight">localStorage API</span>: Theme persistence, message history</li>
+                <li><span class="highlight">Debounced search</span>: Performance optimization</li>
+                <li><span class="highlight">Error handling</span>: Graceful fallbacks and validation</li>
+            </ul>
+            <div class="slide-number">Slide 13/18</div>
+        </div>
+
+        <!-- Slide 14: CSS & Accessibility -->
+        <div class="slide">
+            <h2>Code Implementation: CSS & Accessibility</h2>
+            <ul>
+                <li><span class="highlight">CSS Variables</span>: Theme switching with data-theme attribute</li>
+                <li><span class="highlight">Responsive design</span>: Mobile-first with Flexbox/Grid</li>
+                <li><span class="highlight">Print styles</span>: Media queries for professional CV output</li>
+                <li><span class="highlight">Accessibility</span>: ARIA attributes, focus management, screen reader support</li>
+                <li><span class="highlight">Semantic HTML</span>: Proper heading hierarchy and structure</li>
+            </ul>
+            <div class="slide-number">Slide 14/18</div>
+        </div>
+
+        <!-- Slide 15: Live Demo -->
+        <div class="slide">
+            <h2>Live Demo Walkthrough</h2>
+            <ol style="font-size: 1.2rem; margin: 1rem 0;">
+                <li><span class="highlight">Start on homepage</span> - Show hero section and navigation</li>
+                <li><span class="highlight">Toggle theme</span> - Demonstrate light/dark mode switching</li>
+                <li><span class="highlight">Test contact form</span> - Try invalid submission, then valid</li>
+                <li><span class="highlight">Navigate to resume</span> - Show print button and content</li>
+                <li><span class="highlight">Interact with table</span> - Sort columns, search, filter</li>
+                <li><span class="highlight">Print preview</span> - Show optimized CV layout</li>
+            </ol>
+            <div class="slide-number">Slide 15/18</div>
+        </div>
+
+        <!-- Slide 16: Testing -->
+        <div class="slide">
+            <h2>Testing & Compatibility</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Modern browsers</h3>
+                    <p>Chrome, Firefox, Safari, Edge</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mobile responsive</h3>
+                    <p>Touch-friendly interactions</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Keyboard navigation</h3>
+                    <p>Full accessibility support</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Print functionality</h3>
+                    <p>Professional CV output</p>
+                </div>
+                <div class="feature-card">
+                    <h3>localStorage</h3>
+                    <p>Data persistence across sessions</p>
+                </div>
+            </div>
+            <div class="slide-number">Slide 16/18</div>
+        </div>
+
+        <!-- Slide 17: Requirements Checklist -->
+        <div class="slide">
+            <h2>Exam Requirements Checklist</h2>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>Two HTML pages</strong>: index.html, resume.html</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>Navigation</strong>: Sticky navbar with internal/external links</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>Contact form</strong>: Validation, error handling, success feedback</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>Interactive table</strong>: Sorting, filtering, search functionality</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>JavaScript events</strong>: Submit, click, input, change handlers</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>CSS styling</strong>: Variables, responsive design, print styles</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="checkmark">✅</span>
+                    <span><strong>localStorage</strong>: Theme persistence, message history</span>
+                </div>
+            </div>
+            <div class="slide-number">Slide 17/18</div>
+        </div>
+
+        <!-- Slide 18: Conclusion -->
+        <div class="slide">
+            <h2>Conclusion & Next Steps</h2>
+            <ul>
+                <li><span class="highlight">All exam requirements met</span> with professional quality</li>
+                <li><span class="highlight">Real-world applicable</span> portfolio website</li>
+                <li><span class="highlight">Clean, maintainable code</span> with good documentation</li>
+                <li><span class="highlight">Future enhancements</span>: Email integration, animations, PWA features</li>
+                <li><span class="highlight">Learning outcomes</span>: HTML5, CSS3, JavaScript, accessibility</li>
+            </ul>
+            <div style="margin-top: 2rem; text-align: center;">
+                <h3 style="color: #3498db;">Thank You!</h3>
+                <p style="font-size: 1.2rem; color: #7f8c8d;">Questions & Discussion</p>
+            </div>
+            <div class="slide-number">Slide 18/18</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === n) {
+                    slide.classList.add('active');
+                } else if (index < n) {
+                    slide.classList.add('prev');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>

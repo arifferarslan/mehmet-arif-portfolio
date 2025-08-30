@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Mehmet Arif Erarslan</title>
+    <meta name="description" content="Professional resume and portfolio of Mehmet Arif Erarslan">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="index.html" aria-label="Go back to home page">← Back to Home</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="print-btn" onclick="window.print()" aria-label="Print resume">
+                        🖨️ Print / Download PDF
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="resume-main">
+        <div class="container">
+            <!-- Resume Header -->
+            <section class="resume-header">
+                <div class="resume-header-content">
+                    <div class="resume-profile">
+                        <img src="assets/img/profil.jpeg" alt="Mehmet Arif Erarslan" width="120" height="120" class="resume-profile-img">
+                        <div class="resume-info">
+                            <h1>Mehmet Arif Erarslan</h1>
+                            <p class="resume-title">Software Engineering Student • Flutter & Java</p>
+                            <p class="resume-location">📍 Istanbul, Türkiye</p>
+                            <div class="resume-contact">
+                                <a href="mailto:arifff12314@gmail.com"> arifff12314@gmail.com</a>
+                                <a href="https://github.com/arifferarslan" target="_blank" rel="noopener noreferrer">GitHub: https://github.com/arifferarslan</a>
+                                <a href="https://www.linkedin.com/in/arif-erarslan-772a63224/" target="_blank" rel="noopener noreferrer">LinkedIn: https://www.linkedin.com/in/arif-erarslan-772a63224/</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="resume-section">
+                <h2>Professional Summary</h2>
+                <p>
+                    3rd-year Software Engineering student with strong focus on clean architecture, 
+                    Flutter mobile development, and Java/Spring Boot backend systems. Experienced in 
+                    GitHub analytics, comprehensive testing strategies, and developer productivity tools. 
+                    Passionate about creating scalable, maintainable applications with modern development practices.
+                </p>
+            </section>
+
+            <!-- Education Section -->
+            <section class="resume-section">
+                <h2>Education</h2>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <h3>Nişantaşı University</h3>
+                        <span class="timeline-date">2022 – Present</span>
+                    </div>
+                    <p class="timeline-subtitle">B.Sc. in Software Engineering</p>
+                    <ul class="timeline-details">
+                        <li>Focus on software architecture and development methodologies</li>
+                        <li>Active participation in coding projects and hackathons</li>
+                        <li>Maintaining strong academic performance while building practical skills</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="resume-section">
+                <h2>Professional Experience</h2>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <h3>Oobeya</h3>
+                        <span class="timeline-date">Summer 2024</span>
+                    </div>
+                    <p class="timeline-subtitle">Product Development Intern</p>
+                    <ul class="timeline-details">
+                        <li>Developed GitHub-based metrics and analytics dashboards for developer productivity insights</li>
+                        <li>Learned and implemented agile workflows and best practices</li>
+                        <li>Contributed to code quality improvements and comprehensive testing strategies</li>
+                        <li>Collaborated with cross-functional teams on product development initiatives</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects/Portfolio Section -->
+            <section class="resume-section">
+                <h2>Projects & Portfolio</h2>
+                
+                <!-- Table Controls -->
+                <div class="table-controls">
+                    <div class="search-filter">
+                        <label for="projectSearch">Search Projects:</label>
+                        <input type="text" id="projectSearch" placeholder="Search by project, tech stack, or role..." aria-label="Search projects">
+                    </div>
+                    <div class="category-filter">
+                        <label for="categoryFilter">Filter by Role:</label>
+                        <select id="categoryFilter" aria-label="Filter projects by role">
+                            <option value="">All Roles</option>
+                            <option value="Backend Dev">Backend Dev</option>
+                            <option value="Mobile Dev">Mobile Dev</option>
+                            <option value="Full Stack">Full Stack</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Projects Table -->
+                <div class="table-container">
+                    <table id="projectsTable" class="projects-table" role="table" aria-label="Projects and portfolio">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="sortable" data-sort="project">
+                                    Project
+                                    <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="stack">
+                                    Tech Stack
+                                    <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="role">
+                                    Role
+                                    <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="year">
+                                    Year
+                                    <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col">Link</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="resume-section">
+                <h2>Technical Skills</h2>
+                <div class="skills-summary">
+                    <div class="skill-group">
+                        <h3>Programming Languages</h3>
+                        <p>Java, Dart, JavaScript, HTML/CSS</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Frameworks & Libraries</h3>
+                        <p>Spring Boot, Flutter, Bloc Pattern</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Databases & Tools</h3>
+                        <p>PostgreSQL, Firebase, Git/GitHub, Docker</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Testing & Quality</h3>
+                        <p>JUnit, Selenium, Clean Architecture, TDD</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
